@@ -635,9 +635,11 @@ void setup() {
   Serial.println(WiFi.softAPIP());
 }
 
+// Standalone M12 test. Keep serving the dashboard while waiting for a remote frame.
 void loop() {
   server.handleClient();
 
+  // Learn the first complete NEC frame and ignore repeated frames from a held key.
   if (IrReceiver.decode()) {
     if (learning) {
       if (IrReceiver.decodedIRData.protocol == NEC &&

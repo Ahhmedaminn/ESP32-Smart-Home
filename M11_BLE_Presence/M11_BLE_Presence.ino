@@ -21,6 +21,7 @@ void setup() {
   Serial.println("M11 Presence Detection Started!");
 }
 
+// Standalone M11 test. Scan in blocking batches and match one service UUID.
 void loop() {
   bool residentFound = false;
 
@@ -35,6 +36,7 @@ void loop() {
     }
   }
 
+  // Refresh the timer on a match and keep the last scene until the timeout.
   if (residentFound) {
     lastSeen = millis();
     residentSeenBefore = true;

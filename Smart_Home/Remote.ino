@@ -91,6 +91,7 @@ bool saveData() {
 }
 
 // Load saved devices and buttons
+// The namespace and blob layout are shared with the standalone M12 sketch.
 void loadData() {
   memory.begin("m12fresh", false);
 
@@ -334,6 +335,7 @@ void setupRemote() {
 
   server.on("/delete", HTTP_POST, deleteButton);
 
+  // One response lets the dashboard poll both presence and IR learning progress.
   server.on("/status", HTTP_GET, []() {
     server.sendHeader("Cache-Control", "no-store");
     String json = "{\"presence\":\"" + String(presenceStatus());
@@ -349,6 +351,8 @@ void setupRemote() {
   Serial.println(WiFi.softAPIP());
 }
 
+// Poll for HTTP requests and IR frames. Learning is a timed state so the
+// dashboard stays available while waiting for an NEC remote button.
 void updateRemote() {
   server.handleClient();
 

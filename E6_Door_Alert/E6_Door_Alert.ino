@@ -28,8 +28,10 @@ void setup() {
   Serial.println("E6 Door Alert Started");
 }
 
+// Standalone E6 test. Time the opening and pulse the buzzer while the door stays open.
 void loop() {
   unsigned long now = millis();
+  // An open reed switch lets the internal pull-up bring the input HIGH.
   bool doorOpen = (digitalRead(REED_PIN) == HIGH);
 
   if (doorOpen) {

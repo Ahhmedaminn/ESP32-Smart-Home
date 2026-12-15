@@ -25,6 +25,7 @@ void setupDoorAlert() {
   Serial.println("E6 Door Alert Started");
 }
 
+// E6 reads HIGH when the reed switch opens and the internal pull-up takes over.
 void updateDoorAlert() {
   unsigned long now = millis();
   bool doorOpen = (digitalRead(REED_PIN) == HIGH);
@@ -47,6 +48,7 @@ void updateDoorAlert() {
         Serial.println("ALERT: Door left open!");
       }
 
+      // Alternate the buzzer on and off without pausing sensor reads.
       unsigned long interval =
           buzzerOn ? BEEP_ON_TIME : BEEP_OFF_TIME;
 
@@ -57,6 +59,7 @@ void updateDoorAlert() {
       }
     }
 
+  // Closing the door silences the outputs and resets the timer for the next opening.
   } else {
     digitalWrite(LED_PIN, LOW);
     digitalWrite(BUZZER_PIN, LOW);

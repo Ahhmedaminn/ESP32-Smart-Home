@@ -2,6 +2,8 @@
 #include <atomic>
 #include <climits>
 
+// Each registered service UUID has its own last-seen time. The BLE callback
+// writes it and the Arduino loop reads it, so the timestamp is atomic.
 struct Resident {
   explicit Resident(const char* serviceUuid) : uuid(serviceUuid) {}
 
@@ -36,6 +38,7 @@ void setupPresence() {
     return;
   }
   residentScan.setActiveScan(true);
+  // Identical advertisements still refresh the resident’s timeout.
   residentScan.setFilterDuplicates(false);
   residentScan.setInterval(100);
   residentScan.setWindow(50);
@@ -59,6 +62,7 @@ void updatePresence() {
     nextScanAt = millis() + (scanStarted ? scanDuration : 1000);
   }
 
+  // A resident is home until their last advertisement is older than awayTime.
   unsigned int count = 0;
   for (Resident &resident : residents) {
     unsigned long lastSeen = resident.lastSeen.load();
@@ -72,6 +76,7 @@ void updatePresence() {
     }
   }
 
+  // The presence LED represents the Home scene while either resident is home.
   if (count != residentsHome) {
     residentsHome = count;
     digitalWrite(presenceLedPin, count > 0 ? HIGH : LOW);

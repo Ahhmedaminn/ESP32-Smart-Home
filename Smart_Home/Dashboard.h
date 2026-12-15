@@ -1,5 +1,6 @@
 #pragma once
 
+// Serve the complete dashboard from flash so it works over the ESP32 access point.
 static const char dashboardPage[] PROGMEM = R"rawliteral(
 <!DOCTYPE html>
 <html lang="en">
